@@ -1,0 +1,61 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.IO;
+
+namespace ConsoleApp23
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            string sourceFile = "grid_data.txt";
+
+            // creating a new instance of FileInfo class
+            FileInfo fileinfo = new FileInfo(sourceFile);
+
+            files(fileinfo);
+            Filecopy(sourceFile);
+            
+            /*File.AppendAllLines(InfoFile.txt, );
+            Console.WriteLine("           File Information          ");
+            Console.WriteLine($"File name: {fileinfo.Name}" );
+            Console.WriteLine($"File Full name: {fileinfo.FullName}");
+            Console.WriteLine($"Exists: {fileinfo.Exists}");
+            Console.WriteLine($"Size (bytes): {fileinfo.Length}");
+            Console.WriteLine($"Extension: {fileinfo.Extension}");
+            Console.WriteLine($"Directory: {fileinfo.Directory.FullName}");
+            Console.WriteLine($"Creation Time: {fileinfo.CreationTime}");
+            Console.WriteLine($"Last Access Time: {fileinfo.LastAccessTime}");
+            Console.WriteLine($"Last Write Time: {fileinfo.LastWriteTime}");
+            Console.ReadKey();
+            */
+        }
+        static void files (FileInfo fileinfo)
+        {
+            string[] InfoFile =
+                    {"=======File Information=======",
+                    "File Name:" + fileinfo.Name,
+                    "File Full name: " + fileinfo.FullName,
+                    "Exist: " + fileinfo.Exists,
+                    "Size (bytes)" + fileinfo.Length,
+                    "Extension" + fileinfo.Extension,
+                    "Directory: " + fileinfo.Directory.FullName,
+                    "Creation Time" + fileinfo.CreationTime,
+                    "Last Access Time" + fileinfo.LastAccessTime,
+                    "Last Write Time" + fileinfo.LastWriteTime
+
+                    };
+
+            File.WriteAllLines("Information.txt", InfoFile);
+
+        }
+        static void Filecopy(string sourcefile)
+        {
+            File.Copy(sourcefile, "2FileCopy.txt");
+            File.Delete(sourcefile);
+        }
+    }
+}
